@@ -1,26 +1,96 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
+  --background: #fff7ed;
   --foreground: #171717;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --font-sans: Arial, Helvetica, sans-serif;
+  --font-mono: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
+}
+
+button,
+a,
+input {
+  -webkit-tap-highlight-color: transparent;
+}
+
+button {
+  cursor: pointer;
+}
+
+.product-card-shot,
+.product-thumb,
+.hero-photo {
+  position: relative;
+  overflow: hidden;
+  background: var(--soft);
+}
+
+.hero-photo-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.hero-photo {
+  width: 100%;
+  height: 340px;
+  border: 5px solid #ffffff;
+  border-radius: 8px;
+  box-shadow: 0 20px 45px rgb(124 45 18 / 0.16);
+  object-fit: cover;
+}
+
+.product-card-shot {
+  display: flex;
+  height: 230px;
+  align-items: flex-start;
+  justify-content: flex-end;
+  border-radius: 6px;
+  padding: 12px;
+}
+
+.product-card-shot img,
+.product-thumb img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.product-card-shot span {
+  position: relative;
+  z-index: 1;
+  border-radius: 6px;
+  background: rgb(255 255 255 / 0.84);
+  padding: 6px 8px;
+  color: #292524;
+  font-size: 12px;
+  font-weight: 900;
+}
+
+.product-thumb {
+  min-height: 96px;
+  border-radius: 6px;
+}
+
+@media (max-width: 640px) {
+  .hero-photo-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-photo {
+    height: 220px;
+  }
 }
