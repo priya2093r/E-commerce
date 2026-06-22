@@ -3,7 +3,7 @@
 import { FormEvent, useEffect, useMemo, useState } from "react";
 import { productById, products, freeShippingAt } from "./store/data";
 import { readCookie, writeCookie } from "./store/cookies";
-import type { AuthMode, CartItem, Order, Theme, User, View, SortBy } from "./store/types";
+import type { AuthMode, CartItem, CartLine, Order, Theme, User, View, SortBy } from "./store/types";
 import { CartSummary, StoreFooter, StoreHeader } from "./store/components/store-shell";
 import { CartView } from "./store/views/cart-view";
 import { CheckoutView } from "./store/views/checkout-view";
@@ -58,14 +58,13 @@ export default function EcomClient() {
   useEffect(() => writeCookie("aurora_wishlist", wishlist), [wishlist]);
   useEffect(() => writeCookie("aurora_orders", orders), [orders]);
 
-  const cartLines = useMemo(
-    () =>
-      cart
-        .map((item) => {
-          const product = productById(item.productId);
-          return product ? { ...item, product } : null;
-        })
-        .filter(Boolean),
+  const cartLines = useMemo((): CartLine[] =>
+    cart
+      .map((item) => {
+        const product = productById(item.productId);
+        return product ? { ...item, product } : null;
+      })
+      .filter((x): x is CartLine => x !== null),
     [cart],
   );
 
